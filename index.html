@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recetas Caseras</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+    <script>
+    function mostrarListaRecetas() {
+        const listaDiv = document.getElementById('lista-recetas');
+        const recetas = document.querySelectorAll('.receta h3');
+
+        // Limpiar contenido anterior
+        listaDiv.innerHTML = '';
+
+        // Si ya está visible, lo ocultamos
+        if (!listaDiv.classList.contains('oculto')) {
+            listaDiv.classList.add('oculto');
+            return;
+        }
+
+        // Mostrar el contenedor
+        listaDiv.classList.remove('oculto');
+
+        // Crear lista
+        const ul = document.createElement('ul');
+
+        recetas.forEach(receta => {
+            const li = document.createElement('li');
+            li.textContent = receta.textContent;
+            ul.appendChild(li);
+        });
+
+        listaDiv.appendChild(ul);
+    }
+    </script>
+</body>
+</html>
+<body>
+
+    <header>
+        <h1>🍲 Recetas Caseras</h1>
+        <nav>
+            <a href="#recetas">Recetas destacadas</a>
+            <a href="#nosotros">Sobre Nosotros</a>
+            <a href="#contacto">Contacto</a>
+            <a href="#" onclick="mostrarListaRecetas()">Ver todas las recetas</a>
+            <a href="#" onclick="mostrarFavoritos()">Favoritos ❤️</a>
+        </nav>
+    </header>
+
+<input type="text" id="buscador" placeholder="Buscar una receta..." onkeyup="filtrarRecetas()">
+<!-- Agregamos esto justo después -->
+<div id="lista-recetas" class="oculto"></div>
+<div id="recetas-favoritas" class="oculto">
+    <h2>Mis Recetas Favoritas</h2>
+    <div id="contenedor-favoritos" class="recetas"></div>
+</div>
+
+    <main>
+        <section id="recetas">
+            <h2>Recetas Destacadas</h2>
+            <div class="receta">
+                <img src="imgPpales/0001056186DulcesInfaliblesS01E001TartaManzanaHCLEAN02.jpg"Tarta de manzana">
+                <h3>Tarta de Manzana</h3>
+                <p>Una receta tradicional con un toque moderno. ¡Perfecta para acompañar con un café!</p>
+                <button onclick="mostrarReceta('tarta')">Ver receta</button>
+                <button onclick="agregarAFavoritos('Tarta de Manzana')">❤️ Agregar a Favoritos</button>
+            </div>
+<div class="receta">
+    <img src="imgPpales/torta-humeda-de-chocolate-kylg-16x9.webp" alt="Torta de chocolate húmeda">
+    <h3>Torta de Chocolate Húmeda</h3>
+    <p>Un clásico irresistible con mucho cacao y una textura suave. ¡Perfecta para cualquier ocasión!</p>
+    <button onclick="mostrarReceta('torta-chocolate')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Torta de Chocolate Húmeda')">❤️ Agregar a Favoritos</button>
+</div>
+
+        <div class="receta">
+                <img src="imgPpales/Coosol-Cabecera-1920-espaguetis-al-pesto (1).webp" alt="Pasta al pesto">
+                <h3>Pasta al Pesto</h3>
+                <p>Un plato fácil, rápido y delicioso para cualquier día de la semana.</p>
+                <button onclick="mostrarReceta('pesto')">Ver receta</button>
+                <button onclick="agregarAFavoritos('Pasta al Pesto')">❤️ Agregar a Favoritos</button>
+            </div>
+        </section>
+<!-- 🔽 NUEVA SECCIÓN DE RECETAS OCULTAS 🔽 -->
+<section id="recetas-ocultas" class="oculto">
+  <div class="receta">
+     <img src="imgPpales/istockphoto-1158987157-612x612.jpg" alt="Empanadas argentinas">
+     <h3>Empanadas Argentinas</h3>
+     <p>Clásicas empanadas con carne, cebolla y especias.</p>
+    <button onclick="mostrarReceta('empanadas')">Ver receta</button>
+     <button onclick="agregarAFavoritos('Empanadas Argentinas')">❤️ Agregar a Favoritos</button>
+
+ </div>
+
+    <div class="receta">
+        <img src="imgPpales/ensalada-de-quinoa-facil.jpg" alt="Ensalada de quinoa">
+        <h3>Ensalada de Quinoa</h3>
+        <p>Una opción saludable y fresca, ideal para el verano.</p>
+        <button onclick="mostrarReceta('quinoa')">Ver receta</button>
+        <button onclick="agregarAFavoritos('Ensalada de Quinoa')">❤️ Agregar a Favoritos</button>
+
+    </div>
+
+    <div class="receta">
+        <img src="imgPpales/tacos.jpg" alt="tacos">
+        <h3>tacos</h3>
+        <p>Una receta muy rica y facil</p>
+        <button onclick="mostrarReceta('tacos')">Ver receta</button>
+        <button onclick="agregarAFavoritos('Tacos')">❤️ Agregar a Favoritos</button>
+    </div>
+    
+    <div class="receta">
+    <img src="imgPpales/flan.jpg" alt="Flan casero">
+    <h3>Flan Casero</h3>
+    <p>Un postre tradicional argentino, suave y delicioso.</p>
+    <button onclick="mostrarReceta('flan')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Flan Casero')">❤️ Agregar a Favoritos</button>
+</div>
+
+  <div class="receta">
+    <img src="imgPpales/budin-banana-7-1200.jpg" alt="Budín de banana">
+    <h3>Budín de Banana</h3>
+    <p>Un postre saludable y muy sabroso, ideal para aprovechar bananas maduras.</p>
+    <button onclick="mostrarReceta('budin-banana')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Budín de Banana')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/el-metodo-infalible-conseguir-los-panqueques-mas-esponjosos-del-mundo.webp" alt="Panqueques">
+    <h3>Panqueques</h3>
+    <p>Una receta básica y versátil para desayunos o postres.</p>
+    <button onclick="mostrarReceta('panqueques')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Panqueques')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/Muffins-de-Arandanos-web.jpg" alt="Muffins de arándanos">
+    <h3>Muffins de Arándanos</h3>
+    <p>Un clásico americano que no falla para la merienda.</p>
+    <button onclick="mostrarReceta('muffins-arandanos')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Muffins de Arándanos')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/tortilla-de-papas-con-EPMZH233TBBEBETIIAYLJQ57JU.avif" alt="Tortilla de papas">
+    <h3>Tortilla de Papas</h3>
+    <p>Un clásico español sencillo y delicioso, ideal para cualquier comida.</p>
+    <button onclick="mostrarReceta('tortilla-papas')">Ver receta</button>
+<button onclick="agregarAFavoritos('Tortilla de Papas')">❤️ Agregar a Favoritos</button>
+
+</div>
+
+<div class="receta">
+    <img src="imgPpales/ensalada cesar.jpg" alt="Ensalada César">
+    <h3>Ensalada César</h3>
+    <p>Ensalada clásica con aderezo cremoso, croutons y queso parmesano.</p>
+    <button onclick="mostrarReceta('ensalada-cesar')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Ensalada César')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/Pollo-a-las-finas-hierbas_Web.jpg" alt="Pollo al horno con hierbas">
+    <h3>Pollo al Horno con Hierbas</h3>
+    <p>Pollo jugoso y dorado con un toque de romero y tomillo.</p>
+    <button onclick="mostrarReceta('pollo-horno')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Pollo al Horno con Hierbas')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/brownie.jpg" alt="Brownies caseros">
+    <h3>Brownies Caseros</h3>
+    <p>Un clásico dulce, con mucho chocolate y textura húmeda.</p>
+    <button onclick="mostrarReceta('brownies')">Ver receta</button>
+<button onclick="agregarAFavoritos('Brownies Caseros')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/pizza-con-chorizo-jamon-y-queso-1080x671.jpg" alt="Pizza casera">
+    <h3>Pizza Casera</h3>
+    <p>Deliciosa pizza con masa casera y toppings a tu gusto.</p>
+    <button onclick="mostrarReceta('pizza')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Pizza Casera')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/como_hacer_crepes_dulces_50644_orig.jpg" alt="Crepes dulces">
+    <h3>Crepes Dulces</h3>
+    <p>Delgadas y suaves, perfectas para rellenar con frutas o dulce de leche.</p>
+    <button onclick="mostrarReceta('crepes')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Crepes Dulces')">❤️ Agregar a Favoritos</button>
+
+</div>
+
+<div class="receta">
+    <img src="imgPpales/chocotorta-clasica-archivo-la-PJ62K3PTCVEODHWGE4SBQC635I.avif" alt="Chocotorta">
+    <h3>Chocotorta</h3>
+    <p>Postre clásico argentino con galletitas y dulce de leche.</p>
+    <button onclick="mostrarReceta('chocotorta')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Chocotorta')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/canelones.avif" alt="Canelones de verdura">
+    <h3>Canelones de Verdura</h3>
+    <p>Una opción saludable y rica, rellena con espinaca y ricota.</p>
+    <button onclick="mostrarReceta('canelones-verdura')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Canelones de Verdura')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/mouse de limon.jpg" alt="Mousse de limón">
+    <h3>Mousse de Limón</h3>
+    <p>Postre fresco y suave para terminar cualquier comida.</p>
+    <button onclick="mostrarReceta('mousse-limon')">Ver receta</button>
+<button onclick="agregarAFavoritos('Mousse de Limón')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/milanesas-de-soja-1749110974.webp" alt="Milanesas de soja">
+    <h3>Milanesas de Soja</h3>
+    <p>Ideales para una opción vegetariana rica y fácil de preparar.</p>
+    <button onclick="mostrarReceta('milanesas-soja')">Ver receta</button>
+<button onclick="agregarAFavoritos('Milanesas de Soja')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/trufas-chocolate-500x334.webp" alt="Trufas de chocolate">
+    <h3>Trufas de Chocolate</h3>
+    <p>Unos bocaditos dulces y súper fáciles de hacer.</p>
+    <button onclick="mostrarReceta('trufas-chocolate')">Ver receta</button>
+<button onclick="agregarAFavoritos('Trufas de Chocolate')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/fideos de salsa blanca.avif" alt="Fideos con salsa blanca y jamón">
+    <h3>Fideos con Salsa Blanca y Jamón</h3>
+    <p>Plato rápido y cremoso para el almuerzo o la cena.</p>
+    <button onclick="mostrarReceta('fideos-blancos')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Fideos con Salsa Blanca y Jamón')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/cookies.avif" alt="Cookies con chips de chocolate">
+    <h3>Cookies con Chips</h3>
+    <p>Galletitas crocantes por fuera y suaves por dentro.</p>
+    <button onclick="mostrarReceta('cookies')">Ver receta</button>
+<button onclick="agregarAFavoritos('Cookies con Chips')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/hamburgusa.png" alt="Hamburguesas caseras">
+    <h3>Hamburguesas Caseras</h3>
+    <p>Jugosas, sabrosas y fáciles de hacer en casa.</p>
+    <button onclick="mostrarReceta('hamburguesas')">Ver receta</button>
+<button onclick="agregarAFavoritos('Hamburguesas Caseras')">❤️ Agregar a Favoritos</button>
+</div>
+
+<div class="receta">
+    <img src="imgPpales/fideos-con-tuco.webp" alt="Fideos con tuco casero">
+    <h3>Fideos con Tuco</h3>
+    <p>Un clásico casero con salsa de tomate y carne.</p>
+    <button onclick="mostrarReceta('fideos-tuco')">Ver receta</button>
+    <button onclick="agregarAFavoritos('Fideos con Tuco')">❤️ Agregar a Favoritos</button>
+</div>
+
+</section>
+
+<!-- Luego siguen las demás secciones como "Sobre Nosotros", "Contacto", etc. -->
+<section id="nosotros">
+    ...
+</section>
+        <!-- Contenedor para mostrar recetas completas -->
+        <section id="receta-completa" class="oculto">
+            <h2 id="titulo-receta"></h2>
+            <div id="contenido-receta"></div>
+            <button onclick="cerrarReceta()">Cerrar receta</button>
+        </section>
+
+        <section id="nosotros">
+            <h2>Sobre Nosotros</h2>
+            <h4>  Amantes de la cocina casera. Compartimos recetas fáciles, económicas y sabrosas para todos los gustos. </h4> 
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <h4>¿Tienes una receta que quieras compartir? ¡Escríbenos!</h4>
+            <input type="text" placeholder="Tu receta favorita...">
+            <button onclick="enviarReceta()">Enviar</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Recetas Caseras - Todos los derechos reservados</p>
+    </footer>
+<script>
+    function eliminarFavorito(nombreReceta) {
+        let favoritos = JSON.parse(localStorage.getItem('favoritos')) || [];
+
+        favoritos = favoritos.filter(nombre => nombre !== nombreReceta);
+
+        localStorage.setItem('favoritos', JSON.stringify(favoritos));
+
+        mostrarFavoritos();
+    }
+</script>
+
+    <script src="script.js"></script>
+    
+</body>
+
+</html>
+<script>
+
+

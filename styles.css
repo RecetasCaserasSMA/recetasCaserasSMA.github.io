@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ebd0d0;
+    color: #333;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #3a1a16;
+    color: rgb(212, 145, 145);
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: rgb(212, 149, 149);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+main {
+    padding: 30px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #3a2119;
+}
+
+.receta {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.receta img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+button {
+    background-color: #e19c87;
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background-color: #7f5042;
+}
+
+#contacto input {
+    padding: 10px;
+    width: 70%;
+    max-width: 400px;
+    margin-top: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    background-color: #ffe0b2;
+    padding: 15px;
+    margin-top: 40px;
+}
+.oculto {
+    display: none;
+}
+
+#receta-completa {
+    background-color: #b87874;
+    border: 2px solid #593f35;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 600px;
+}/* ... tu CSS anterior ... */
+
+/* Nuevos estilos para los títulos */
+h1 {
+  font-size: 3em;
+  color: #e8afa1;
+  text-align: center;
+  text-shadow: 2px 2px 5px #e9a894;
+  font-family: 'Georgia', serif;
+}
+
+h2 {
+  font-size: 2em;
+  color: #2e1f1b;
+  border-bottom: 2px solid #2c211d;
+  padding-bottom: 5px;
+  margin-top: 40px;
+}
+
+h3 {
+  font-size: 1.5em;
+  color: s#2d1d1b;
+  margin-top: 30px;
+}
+#buscador {
+  width: 100%; /* que ocupe todo el ancho del contenedor */
+  padding: 10px 15px;
+  font-size: 1em;
+  border: 2px solid #432a25;
+  border-radius: 5px;
+  box-sizing: border-box;
+  outline-color: #d94f30; /* color del foco */
+  transition: border-color 0.3s ease;
+}
+.oculto {
+    display: none;
+}
+.oculto {
+    display: none;
+}
+
+#lista-recetas {
+    margin: 20px;
+    padding: 15px;
+    background-color: #f8f8f8;
+    border-left: 4px solid #ccc;
+}
+
+
+
